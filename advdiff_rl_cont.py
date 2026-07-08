@@ -94,7 +94,7 @@ def myassemble():
     return u_init,matrix,c_matrix
 
 
-
+'''
 u_init,matrix,c_matrix=myassemble()
 
 Q=np.eye(1089)
@@ -129,11 +129,11 @@ for i in trange(50):
     tmp=(matrix)@tmp
     norm_vals[i]=np.linalg.norm(tmp)
 np.save("norm_vals_1.npy",norm_vals)
-
+'''
 norm_vals=np.load("norm_vals_1.npy")
 contr_vals=np.load("contr_vals_1.npy")
 
-
+'''
 class AdvDiff(gym.Env):
     def __init__(self):
         #A machine is working normally when working full (machine status 0) and without anomalies (anomaly status 0). At random, there is a big anomaly (status 4). 
@@ -193,13 +193,16 @@ for i in range(50):
     rl_vals[i]=np.linalg.norm(obs)
 
 np.save("rl_vals_1.npy",rl_vals)
-
+'''
 rl_vals=np.load("rl_vals_1.npy")
 print(np.sum(rl_vals))
 print(np.sum(norm_vals))
 print(np.sum(contr_vals))
-plt.plot(np.arange(len(rl_vals)),rl_vals,label="rl")
-plt.plot(np.arange(len(norm_vals)),contr_vals,label="contr")
-plt.plot(np.arange(len(norm_vals)),norm_vals,label="norm")
+plt.plot(np.arange(len(rl_vals)),rl_vals,label="DDPG")
+plt.plot(np.arange(len(norm_vals)),contr_vals,label="LQR")
+plt.plot(np.arange(len(norm_vals)),norm_vals,label="Unconstrained")
+plt.legend()
+plt.savefig("ddpg_vs_lqr_uncontrolled.png", dpi=150)
+
 plt.legend()
 plt.show()

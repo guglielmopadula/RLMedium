@@ -162,6 +162,7 @@ def myassemble():
             prop_r, ctrl_r, Phi,
             delta_t, n_u, n_p, N_MODES)
 
+'''
 
 (u_init, u_init_r,
  prop_u, ctrl_u,
@@ -259,6 +260,7 @@ for i in range(N_STEPS):
     rl_err[i] = np.linalg.norm(Phi @ obs - u_init)
 
 np.save("rl_err.npy", rl_err)
+'''
 
 
 # ── Plot ──────────────────────────────────────────────────────────────────────
